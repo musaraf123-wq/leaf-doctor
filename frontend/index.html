@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Leaf Doctor provides experimental RGB measurements for plant leaf photographs.">
+  <title>LEAF DOCTOR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="#" aria-label="Leaf Doctor home">
+      <span class="brand-mark" aria-hidden="true">🍃</span>
+      <span>LEAF DOCTOR</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#analyzer">Analyzer</a>
+      <a href="#disclaimer">Disclaimer</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Experimental Leaf Colour Analysis</span>
+        <h1>Understand your leaf's image colours</h1>
+        <p>Upload a clear leaf photograph to see its average and median RGB colour measurements.</p>
+      </div>
+
+      <div class="analyzer-card" id="analyzer">
+        <div class="upload-area" id="uploadArea">
+          <input id="leafImage" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <div id="uploadPrompt" class="upload-prompt">
+            <div class="upload-icon">📷</div>
+            <h2>Upload a leaf image</h2>
+            <p>JPG, JPEG, PNG or WEBP • Maximum 5 MB</p>
+            <button class="choose-button" id="chooseImage" type="button">Choose Image</button>
+          </div>
+          <img id="imagePreview" alt="Uploaded leaf preview" hidden>
+        </div>
+
+        <div id="errorMessage" class="error-message" role="alert" hidden></div>
+
+        <button id="analyzeButton" class="analyze-button" type="button" disabled>
+          <span>Analyze Leaf</span>
+        </button>
+
+        <div id="loading" class="loading" hidden aria-live="polite">
+          <div class="spinner"></div>
+          <span>Analyzing image colours…</span>
+        </div>
+
+        <section id="results" class="results" hidden aria-live="polite">
+          <div class="results-heading">
+            <div>
+              <span class="eyebrow">Analysis Dashboard</span>
+              <h2>Colour measurements</h2>
+            </div>
+            <div id="colourPreview" class="colour-preview" title="Average RGB colour"></div>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card">
+              <h3>Average RGB</h3>
+              <div class="rgb-row"><span class="dot red"></span><span>Red</span><strong id="avgRed">—</strong></div>
+              <div class="rgb-row"><span class="dot green"></span><span>Green</span><strong id="avgGreen">—</strong></div>
+              <div class="rgb-row"><span class="dot blue"></span><span>Blue</span><strong id="avgBlue">—</strong></div>
+            </article>
+
+            <article class="metric-card">
+              <h3>Median RGB</h3>
+              <div class="rgb-row"><span class="dot red"></span><span>Red</span><strong id="medianRed">—</strong></div>
+              <div class="rgb-row"><span class="dot green"></span><span>Green</span><strong id="medianGreen">—</strong></div>
+              <div class="rgb-row"><span class="dot blue"></span><span>Blue</span><strong id="medianBlue">—</strong></div>
+            </article>
+
+            <article class="metric-card dimensions">
+              <h3>Image Details</h3>
+              <p>Width <strong id="imageWidth">—</strong> px</p>
+              <p>Height <strong id="imageHeight">—</strong> px</p>
+              <p>Pixels <strong id="pixelCount">—</strong></p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="disclaimer" class="disclaimer">
+      <span aria-hidden="true">⚕</span>
+      <div>
+        <h2>Educational Disclaimer</h2>
+        <p>Leaf Doctor provides experimental image-colour measurements only. RGB values are not scientific evidence of plant health or disease and must not be used as a diagnosis. Consult a qualified plant-health professional for advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
