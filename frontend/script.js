@@ -1,7 +1,7 @@
 // LEAF_DOCTOR_API_URL is configured during deployment.
 // Set it to the public HTTPS URL of the Render FastAPI service.
-// Do not include a trailing slash. Example: https://leaf-doctor-api.onrender.com
-const LEAF_DOCTOR_API_URL = "";
+// Do not include a trailing slash.
+const LEAF_DOCTOR_API_URL = "https://leaf-doctor-api.onrender.com";
 
 const fileInput = document.getElementById("leafImage");
 const chooseButton = document.getElementById("chooseImage");
